@@ -1,0 +1,15 @@
+name: Unit Tests
+on: [push, pull_request]
+jobs:
+  units:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: ansible_collections/lantronix/lmos
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install ansible-core requests pytest pytest-mock pytest-xdist
+      - run: ansible-galaxy collection install ansible.netcommon -p .
+      - run: cd ansible_collections/lantronix/lmos && ansible-test units --python 3.12
